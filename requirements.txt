@@ -1,0 +1,15 @@
+fastapi==0.166.0
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+pandas==3.0.5
+numpy==2.5.3
+streamlit==1.68.0
+requests==2.34.2
+torch==2.15.0
+transformers==5.27.0
+accelerate==1.16.0
+safetensors==0.8.0
+
+# Dev/test only
+pytest==9.1.1
+httpx==0.28.1
