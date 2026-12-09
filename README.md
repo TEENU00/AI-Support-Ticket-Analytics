@@ -11,7 +11,7 @@ Built for the DOTMappers AI Intern technical assessment.
 
 ## Quick start
 
-**Option A — one command, no Docker** (fastest to try):
+One command, no Docker required:
 
 ```bash
 pip install -r requirements.txt
@@ -20,13 +20,14 @@ pip install -r requirements.txt
 
 This starts the API on `http://localhost:8000` (docs at `/docs`) and the UI on `http://localhost:8501`. The first `/query` call downloads the ~1GB model from Hugging Face and loads it into memory, so it can take 30-60s; every call after that is fast (a few seconds on CPU).
 
-**Option B — Docker Compose:**
+To run the two pieces separately instead of via the script:
 
 ```bash
-docker compose up --build
+uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
-
-Same two services (`api` on 8000, `ui` on 8501), model weights cached in a named volume so they survive container restarts. *(The Dockerfile/compose file were written and validated with `docker compose config`, but this project was built in a sandbox with no Docker daemon available, so the compose stack itself wasn't run end-to-end here — `run.sh`, below, is the path that was actually exercised live and is the one the examples in this README come from.)*
+```bash
+API_BASE_URL=http://localhost:8000 streamlit run ui/streamlit_app.py
+```
 
 No API keys, accounts, or paid services are required for the default setup.
 
@@ -177,7 +178,6 @@ pytest tests/ -v
 - **Single-row and >5-row answers are templated rather than LLM-phrased**, trading some fluency for guaranteed-accurate numbers (see the LLM integration table above). The full result table is always returned regardless, so no information is lost — only the one-sentence summary is sometimes a plain `"col: value"` rather than a full sentence.
 - **No auth, rate limiting, or multi-user concurrency control** on the API — reasonable for a take-home/local evaluation, not for production exposure.
 - **SQLite is rebuilt from the CSV on every process start** (cheap at 500 rows); a larger or frequently-updated dataset would want incremental ingestion and a server-grade database.
-- **The Docker Compose path is written and config-validated but wasn't run end-to-end in this build environment** (no Docker daemon available in the sandbox this was built in) — `./run.sh` is the path that was actually verified live, including a real `/query` round trip and the Streamlit UI in a browser.
 
 ## Project structure
 
@@ -201,5 +201,5 @@ ui/
 tests/                 pytest suite (see "Running tests")
 data/
   support_tickets.csv  the provided dataset
-Dockerfile, docker-compose.yml, run.sh   two ways to start the system
+run.sh                single-command start (no Docker)
 ```
