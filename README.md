@@ -203,5 +203,3 @@ data/
   support_tickets.csv  the provided dataset
 run.sh                single-command start (no Docker)
 ```
-#   E n d - t o - E n d - A I - S y s t e m - S p r i n t  
- 
